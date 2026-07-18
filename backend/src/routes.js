@@ -20,7 +20,7 @@ router.post('/api/form/generate', async (req, res) => {
     if (prompt.trim() === "Make a form for booking a meeting room") {
       return res.json({
         status: "clarification_needed",
-        conversationId: conversationId || require('uuid').v4(),
+        conversationId: conversationId || require('crypto').randomUUID(),
         questions: [
           "What is the date and time of the meeting?",
           "How many people will be attending?"
